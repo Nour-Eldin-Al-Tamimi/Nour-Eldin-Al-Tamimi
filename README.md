@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">Hi 👋, I'm Nour Eldin</h1>
-<h3 align="center">Computer Science Student • Software Engineering Track</h3>
+<h3 align="center">Computer Science Student </h3>
 
 <p align="center">
   <code>Build Clean. Learn Deeply.</code>
