@@ -21,7 +21,7 @@
   <tr>
     <td width="62%" valign="top">
       <p>
-        <strong>Nour Eldin</strong> here — a first-year Computer Science student at
+        <strong>I'm</strong> a first-year Computer Science student at
         <strong>New Mansoura University (NMU)</strong>.
       </p>
       <p>
