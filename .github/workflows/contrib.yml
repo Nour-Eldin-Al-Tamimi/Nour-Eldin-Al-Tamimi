@@ -1,4 +1,4 @@
-name: GitHub Activity Graph
+name: GitHub Contributions Calendar
 
 on:
   schedule:
@@ -13,10 +13,120 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: lowlighter/metrics@latest
-        with:
-          filename: assets/metrics.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          base: ""
-          plugin_isocalendar: yes
-          plugin_isocalendar_theme: dark
+      - name: Generate GitHub-Style Contributions Grid
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+        run: |
+          mkdir -p assets
+          python3 - << 'EOF'
+          import os, json, urllib.request
+
+          token = os.environ["GITHUB_TOKEN"]
+          user = os.environ["USERNAME"]
+          query = """
+          query($user: String!) {
+            user(login: $user) {
+              contributionsCollection {
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                      weekday
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": query, "variables": {"user": user}}).encode(),
+              headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+          )
+          data = json.loads(urllib.request.urlopen(req).read())
+          cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          total = cal["totalContributions"]
+          weeks = cal["weeks"]
+
+          max_c = max(
+              [d["contributionCount"] for w in weeks for d in w["contributionDays"]] + [1]
+          )
+
+          def cell_color(cnt):
+              if cnt <= 0:
+                  return "#161B22"
+              ratio = cnt / max_c
+              if ratio <= 0.25:
+                  return "#30363D"
+              if ratio <= 0.5:
+                  return "#6E7681"
+              if ratio <= 0.75:
+                  return "#B1BAC4"
+              return "#F0F6FC"
+
+          cell = 11
+          gap = 3
+          step = cell + gap
+          pad_l, pad_t = 34, 38
+          W = pad_l + len(weeks) * step + 20
+          H = pad_t + 7 * step + 28
+
+          months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+          month_labels = ""
+          seen_months = set()
+          for wi, w in enumerate(weeks):
+              days = w["contributionDays"]
+              if not days:
+                  continue
+              m_idx = int(days[0]["date"][5:7]) - 1
+              yr_m = days[0]["date"][:7]
+              if yr_m not in seen_months:
+                  seen_months.add(yr_m)
+                  mx = pad_l + wi * step
+                  month_labels += f'<text x="{mx}" y="{pad_t - 10}" fill="#8B949E" font-size="10" font-family="monospace">{months[m_idx]}</text>'
+
+          day_labels = ""
+          for label, row in [("Mon", 1), ("Wed", 3), ("Fri", 5)]:
+              dy = pad_t + row * step + cell - 2
+              day_labels += f'<text x="{pad_l - 6}" y="{dy}" fill="#8B949E" font-size="10" text-anchor="end" font-family="monospace">{label}</text>'
+
+          rects = ""
+          for wi, w in enumerate(weeks):
+              for d in w["contributionDays"]:
+                  row = d["weekday"]
+                  x = pad_l + wi * step
+                  y = pad_t + row * step
+                  col = cell_color(d["contributionCount"])
+                  rects += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{col}"><title>{d["date"]}: {d["contributionCount"]}</title></rect>'
+
+          legend_x = W - 135
+          legend_y = H - 18
+          legend = f'<text x="{legend_x - 28}" y="{legend_y + 9}" fill="#8B949E" font-size="10" font-family="monospace">Less</text>'
+          for li, col in enumerate(["#161B22", "#30363D", "#6E7681", "#B1BAC4", "#F0F6FC"]):
+              lx = legend_x + li * step
+              legend += f'<rect x="{lx}" y="{legend_y}" width="{cell}" height="{cell}" rx="2" fill="{col}"/>'
+          legend += f'<text x="{legend_x + 5 * step + 4}" y="{legend_y + 9}" fill="#8B949E" font-size="10" font-family="monospace">More</text>'
+
+          svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+            <rect width="{W}" height="{H}" rx="8" fill="#0D1117" stroke="#21262D"/>
+            <text x="{pad_l}" y="18" fill="#E6EDF3" font-size="11" font-family="monospace">{total} contributions in the last year</text>
+            {month_labels}
+            {day_labels}
+            {rects}
+            {legend}
+          </svg>'''
+
+          with open("assets/activity-graph.svg", "w") as f:
+              f.write(svg)
+          EOF
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/activity-graph.svg
+          git commit -m "Update contributions grid" || exit 0
+          git push
