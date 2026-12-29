@@ -1,78 +1,58 @@
-<p align="center">
-  <img src="./hero-banner.png" alt="Hero Banner" width="100%" />
-</p>
+<div align="center">
+  <img src="./Hero.svg" alt="Nour Eldin Al-Tamimi Banner" width="100%" />
+</div>
 
-<h1 align="center">Hi 👋, I'm Nour Eldin</h1>
-<h3 align="center">Computer Science Student </h3>
+<br/>
 
-<p align="center">
-  <code>Build Clean. Learn Deeply.</code>
-</p>
+Hi, I'm **Nour Eldin** — a first-year Computer Science student at **New Mansoura University** in Egypt.
 
-<p align="center">
-  Exploring computer science, building strong fundamentals, and turning ideas into practical solutions.
-</p>
+I build systems utilities and core foundations in **C++**, **C#**, and **Linux/Bash**, practice algorithmic problem-solving for **ICPC**, and explore **Computer Vision & Robotics**.
 
 ---
 
-<h2 align="center">🚀 About Me</h2>
+### What I'm exploring
 
-<table>
-  <tr>
-    <td width="62%" valign="top">
-      <p>
-        <strong>I'm</strong> a first-year Computer Science student at
-        <strong>New Mansoura University (NMU)</strong>.
-      </p>
-      <p>
-        I'm currently focusing on <strong>C++</strong>, computer science fundamentals,
-        mathematics for CS, and <strong>Linux</strong>.
-      </p>
-      <p>
-        I built an <strong>Automated Linux Backup</strong> project using Bash and earned an
-        <strong>IBM certificate in Linux Commands and Shell Scripting</strong>.
-      </p>
-      <p>
-        As an aspiring engineer interested in <strong>AI, Computer Vision, Robotics, and Systems Programming</strong>,
-        my goal is simple: build a strong technical foundation and develop meaningful, reliable software.
-      </p>
-    </td>
-    <td width="38%" align="center" valign="middle">
-      <img src="./neural-network.png" alt="Neural Network" width="100%" />
-    </td>
-  </tr>
-</table>
+<details>
+  <summary><b>Systems &amp; Linux</b> · How do you automate backups without external dependencies?</summary>
+  <br/>
+  Built <code>automated-linux-backup</code> using pure Bash, Unix timestamps, <code>tar/gzip</code>, and <code>cron</code> scheduling.
+</details>
+
+<details>
+  <summary><b>Numerical Foundations</b> · How do base conversions work under the hood?</summary>
+  <br/>
+  Developing <code>numerical-structure</code> in C# to implement multi-base conversion (2–16), arithmetic, and sequences from scratch.
+</details>
+
+<details>
+  <summary><b>Computer Vision &amp; Hardware</b> · Can eye-gaze drive real-time assistive tools?</summary>
+  <br/>
+  Exploring <code>EYEGAZE</code> with OpenCV, MediaPipe, ESP32, and servo actuators to bridge vision pipelines with physical hardware.
+</details>
 
 ---
 
-<h2 align="center">🤝 Connect</h2>
+### My toolkit
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/nour-eldin-al-tamimi-7b2b06423" target="_blank">
-    <img src="https://skillicons.dev/icons?i=linkedin&theme=dark" alt="LinkedIn" width="44" />
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=cpp,cs,py,bash,linux,git,github,vscode,arduino&theme=dark" alt="My toolkit" />
+</div>
+
+---
+
+### GitHub activity
+
+<div align="center">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Nour-Eldin-Al-Tamimi&hide_border=false&background=0B1410&border=10B981&stroke=1F3A30&ring=34D399&fire=10B981&currStreakNum=ECFDF5&sideNums=ECFDF5&currStreakLabel=34D399&sideLabels=9CA3AF&dates=6EE7B7&border_radius=14" alt="GitHub Streak Stats" />
+</div>
+
+<br/>
+
+<div align="center">
+  <a href="https://www.linkedin.com/in/nour-eldin-al-tamimi">
+    <img src="https://img.shields.io/badge/LinkedIn-0E1C16?style=flat-square&logo=linkedin&logoColor=34D399" alt="LinkedIn" />
   </a>
-</p>
-
----
-
-<h2 align="center">💻 Tech Stack</h2>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=cpp,cs,bash,linux,git,github,vscode,arduino&theme=dark" alt="Tech Stack" />
-</p>
-
----
-
-<h2 align="center">📊 GitHub Streak</h2>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=Nour-Eldin-Al-Tamimi&theme=dark&hide_border=true&background=0D1117" alt="GitHub Streak" />
-</p>
-
----
-
-<h2 align="center">📈 Activity Graph</h2>
-
-<p align="center">
-  <img src="./assets/activity-graph.svg" alt="Activity Graph" width="100%" />
-</p>
+  <a href="https://github.com/Nour-Eldin-Al-Tamimi">
+    <img src="https://img.shields.io/badge/GitHub-0E1C16?style=flat-square&logo=github&logoColor=ECFDF5" alt="GitHub" />
+  </a>
+</div>
