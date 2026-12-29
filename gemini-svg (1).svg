@@ -1,0 +1,166 @@
+<svg width="1120" height="310" viewBox="0 0 1120 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1120" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D0B" />
+      <stop offset="55%" stop-color="#0D1713" />
+      <stop offset="100%" stop-color="#10221B" />
+    </linearGradient>
+
+    
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 90) rotate(22) scale(380 220)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.24" />
+      <stop offset="58%" stop-color="#059669" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#090D0B" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(875 170) rotate(-15) scale(320 210)">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.16" />
+      <stop offset="65%" stop-color="#047857" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#090D0B" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="cardSurface" x1="686" y1="42" x2="1064" y2="268" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12211B" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#0B1410" stop-opacity="0.98" />
+    </linearGradient>
+
+    
+    <linearGradient id="titleGrad" x1="56" y1="115" x2="550" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5" />
+      <stop offset="62%" stop-color="#A7F3D0" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+
+    
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#6EE7B7" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="1112" height="302" rx="22" />
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes blink {
+      0%, 48% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes tuxBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1.5deg); }
+    }
+    @keyframes codeDrift {
+      0%, 100% { transform: translateX(0px); opacity: 0.45; }
+      50% { transform: translateX(10px); opacity: 0.85; }
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+    @keyframes riseIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .cursor { animation: blink 1.05s steps(1, end) infinite; }
+    .tux-anim { transform-box: fill-box; transform-origin: center; animation: tuxBob 3.4s ease-in-out infinite; }
+    .cli-1 { animation: codeDrift 5.5s ease-in-out infinite; }
+    .cli-2 { animation: codeDrift 6.8s ease-in-out 1.4s infinite; }
+    .cli-3 { animation: codeDrift 7.4s ease-in-out 2.6s infinite; }
+    .sp-1 { transform-box: fill-box; transform-origin: center; animation: sparkle 3.8s ease-in-out infinite; }
+    .sp-2 { transform-box: fill-box; transform-origin: center; animation: sparkle 5s ease-in-out 1.5s infinite; }
+    .in-1 { animation: riseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .in-2 { animation: riseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+    .in-3 { animation: riseIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both; }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    
+    <rect x="0" y="0" width="1120" height="310" fill="url(#bgGrad)" />
+    <rect x="0" y="0" width="1120" height="310" fill="url(#grid)" />
+    <rect x="0" y="0" width="1120" height="310" fill="url(#glowLeft)" />
+    <rect x="0" y="0" width="1120" height="310" fill="url(#glowRight)" />
+
+    
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#34D399">
+      <text class="cli-1" x="612" y="96">$ tar -czf backup.tgz</text>
+      <text class="cli-2" x="606" y="182">chmod +x backup.sh</text>
+      <text class="cli-3" x="614" y="268">g++ -O2 main.cpp</text>
+    </g>
+
+    
+    <path class="sp-1" d="M645 58 L647.5 66 L655.5 68.5 L647.5 71 L645 79 L642.5 71 L634.5 68.5 L642.5 66 Z" fill="#A7F3D0" />
+    <path class="sp-2" d="M1082 146 L1084.5 153 L1091.5 155.5 L1084.5 158 L1082 165 L1079.5 158 L1072.5 155.5 L1079.5 153 Z" fill="#34D399" />
+
+    
+    <g class="in-1">
+      <text x="58" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#34D399">~/nour-eldin $ whoami</text>
+      <text x="56" y="152" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Inter, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.2" fill="url(#titleGrad)">Nour Eldin</text>
+      <text x="58" y="192" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#D1FAE5" fill-opacity="0.86">Computer Science Student · Systems, C++ &amp; CV</text>
+    </g>
+
+    
+    <g class="in-2">
+      <rect x="58" y="222" width="194" height="38" rx="19" fill="#0E1C16" fill-opacity="0.9" stroke="#10B981" stroke-opacity="0.38" stroke-width="1.2" />
+      <text x="155" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#ECFDF5">NMU · CS Level 1</text>
+
+      <rect x="264" y="222" width="106" height="38" rx="19" fill="#0E1C16" fill-opacity="0.9" stroke="#10B981" stroke-opacity="0.38" stroke-width="1.2" />
+      <text x="317" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#ECFDF5">Egypt</text>
+
+      <rect x="382" y="222" width="212" height="38" rx="19" fill="#0E1C16" fill-opacity="0.9" stroke="#10B981" stroke-opacity="0.38" stroke-width="1.2" />
+      <text x="488" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#ECFDF5">C++ · Linux · CV</text>
+    </g>
+
+    
+    <g class="tux-anim" transform="translate(612, 114)">
+      <ellipse cx="28" cy="36" rx="16" ry="20" fill="#0F172A" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.2" />
+      <ellipse cx="28" cy="39" rx="10.5" ry="14" fill="#ECFDF5" />
+      <circle cx="28" cy="15" r="11" fill="#0F172A" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.2" />
+      <circle cx="24.5" cy="13.5" r="2.1" fill="#FFFFFF" />
+      <circle cx="31.5" cy="13.5" r="2.1" fill="#FFFFFF" />
+      <circle cx="24.8" cy="13.8" r="1" fill="#090D0B" />
+      <circle cx="31.2" cy="13.8" r="1" fill="#090D0B" />
+      <path d="M24 18.5 Q28 23.5 32 18.5 Z" fill="#F59E0B" />
+      <ellipse cx="18.5" cy="56" rx="6.5" ry="3.2" fill="#F59E0B" />
+      <ellipse cx="37.5" cy="56" rx="6.5" ry="3.2" fill="#F59E0B" />
+    </g>
+
+    
+    <g class="in-3">
+      <rect x="686" y="42" width="378" height="226" rx="18" fill="url(#cardSurface)" stroke="#34D399" stroke-opacity="0.32" stroke-width="1.3" />
+      <line x1="686" y1="78" x2="1064" y2="78" stroke="#1F3A30" stroke-width="1" />
+
+      
+      <circle cx="712" cy="60" r="5.5" fill="#10B981" fill-opacity="0.9" />
+      <circle cx="731" cy="60" r="5.5" fill="#34D399" fill-opacity="0.75" />
+      <circle cx="750" cy="60" r="5.5" fill="#A7F3D0" fill-opacity="0.75" />
+      <text x="1042" y="64" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#6EE7B7" fill-opacity="0.75">about.ts</text>
+
+      
+      <text x="714" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#ECFDF5">
+        <tspan fill="#34D399" font-weight="600">const</tspan> nour = {
+      </text>
+      <text x="736" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#9CA3AF">
+        school: <tspan fill="#A7F3D0">"NMU (CS)"</tspan>,
+      </text>
+      <text x="736" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#9CA3AF">
+        from: <tspan fill="#A7F3D0">"Egypt"</tspan>,
+      </text>
+      <text x="736" y="201" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#9CA3AF">
+        focus: [<tspan fill="#A7F3D0">"C++"</tspan>, <tspan fill="#A7F3D0">"Linux"</tspan>, <tspan fill="#A7F3D0">"CV"</tspan>],
+      </text>
+      <text x="736" y="230" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#9CA3AF">
+        status: <tspan fill="#10B981">"building"</tspan>
+      </text>
+      <text x="714" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#ECFDF5">
+        };<tspan class="cursor" fill="#34D399"> ▍</tspan>
+      </text>
+    </g>
+  </g>
+
+  
+  <rect x="4" y="4" width="1112" height="302" rx="22" stroke="#34D399" stroke-opacity="0.25" stroke-width="1.2" />
+</svg>
